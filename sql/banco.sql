@@ -118,15 +118,15 @@ CREATE TABLE reservas (
 CREATE TABLE atendimentos (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   cliente_id      INT NOT NULL,
-  usuario_id      INT NOT NULL,
-  reserva_id      INT,
-  descricao       TEXT NOT NULL,
-  status          ENUM('aberto','em_andamento','resolvido') NOT NULL DEFAULT 'aberto',
+  usuario_id      INT DEFAULT NULL,
+  assunto         VARCHAR(200) NOT NULL,
+  mensagem        TEXT NOT NULL,
+  resposta        TEXT DEFAULT NULL,
+  status          ENUM('aberto','em_andamento','fechado') NOT NULL DEFAULT 'aberto',
   criado_em       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   atualizado_em   TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (cliente_id)  REFERENCES clientes(id)  ON DELETE RESTRICT,
-  FOREIGN KEY (usuario_id)  REFERENCES usuarios(id)  ON DELETE RESTRICT,
-  FOREIGN KEY (reserva_id)  REFERENCES reservas(id)  ON DELETE SET NULL
+  FOREIGN KEY (usuario_id)  REFERENCES usuarios(id)  ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ================================================================
