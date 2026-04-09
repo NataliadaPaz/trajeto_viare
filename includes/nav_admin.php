@@ -7,6 +7,7 @@
         <div class="logo">
             <a href="/destino_certo/pages/admin/dashboard.php"><?php echo htmlspecialchars($site_nome); ?></a>
         </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Abrir menu">&#9776;</button>
         <nav role="navigation" aria-label="Menu do administrador">
             <ul class="nav-list" role="menubar">
                 <li role="none"><a role="menuitem" href="/destino_certo/pages/admin/dashboard.php">Dashboard</a></li>
